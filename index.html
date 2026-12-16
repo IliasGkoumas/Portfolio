@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ilias Gkoumas, Portfolio v2</title>
+<meta name="claude:search" content="A dark, cinematic architecture portfolio set like an exhibition: full-screen renders cross-fade on the cover, a large serif intro, a panel of software icons grouped by use, a hover-preview project list, and each project as a chapter with a full-bleed cover and a swipeable filmstrip of drawings and renders. Images open full screen with zoom.">
+<meta name="description" content="Architecture portfolio of Ilias Gkoumas: internship renders for Point Architects, competition entries including a built winning design, and university projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0d0c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23e23b2e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a night-time exhibition of the work: hushed, cinematic, confident
+   IDEA   a gallery after dark: each project is a lit room you walk into, the cover a projected slideshow
+   PICTURE full-screen renders cross-fading with a slow camera push, the project name set large over them
+   COLOUR near-black ground, warm white ink, one Mondrian red for marks (from the built winning entry)
+   TYPE   Instrument Serif for names and statements, Inter for everything that informs
+   LAYOUT laptop: full-bleed covers, text in two calm columns, filmstrips that run off the edge; phone: one column, swipeable strips */
+:root{color-scheme:dark;--bg:#0d0d0c;--bg2:#151513;--ink:#ece9e4;--mute:#8d8983;--line:rgba(236,233,228,.14);--red:#e23b2e;--pad:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+h1,h2,h3,h4{margin:0;font-weight:400;line-height:1;letter-spacing:-.01em}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.label{font-size:13px;letter-spacing:.02em;color:var(--mute);margin:0 0 18px;display:flex;align-items:center;gap:10px}
+.label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;z-index:8;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding:18px var(--pad);background:linear-gradient(rgba(13,13,12,.75),rgba(13,13,12,0));transition:background .3s}
+.top.solid{background:rgba(13,13,12,.92);backdrop-filter:blur(10px)}
+.brand{font-family:"Instrument Serif",Georgia,serif;font-size:24px;text-decoration:none;line-height:1}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px}
+.top nav a{text-decoration:none;opacity:.8}
+.top nav a:hover{opacity:1}
+
+/* cover slideshow */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.slide.on img{animation:push 9s linear both}
+@keyframes push{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.78) 100%);pointer-events:none}
+.htext{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(28px,6vh,64px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px}
+.hname{display:block;text-decoration:none;font-size:clamp(54px,10vw,168px);line-height:.92;letter-spacing:-.02em;transition:opacity .5s,transform .5s}
+.hname.out{opacity:0;transform:translateY(12px)}
+.hmeta{font-size:15px;color:rgba(236,233,228,.8);margin:14px 0 0}
+.dots{display:flex;gap:8px;align-items:center}
+.dots button{width:44px;height:28px;padding:0;background:none;border:0;cursor:pointer;display:grid;align-items:center}
+.dots button i{display:block;height:2px;background:rgba(236,233,228,.3);position:relative;overflow:hidden}
+.dots button i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.dots button.on i::after{animation:fill 6s linear forwards}
+.dots button.done i::after{transform:scaleX(1)}
+@keyframes fill{to{transform:scaleX(1)}}
+.count{font-size:13px;color:rgba(236,233,228,.75);margin-top:10px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* intro */
+.intro{padding-top:clamp(96px,14vw,200px);padding-bottom:clamp(56px,8vw,110px)}
+.statement{font-size:clamp(28px,3.6vw,54px);line-height:1.12;letter-spacing:-.01em;max-width:22em;margin:0}
+
+/* software panel */
+.sw{padding-bottom:clamp(40px,6vw,80px)}
+.sw-head{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:clamp(36px,5vw,64px);margin-bottom:clamp(24px,3vw,40px)}
+.sw-head h2{font-size:clamp(36px,4.4vw,64px)}
+.sw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.sw-card{background:var(--bg);padding:clamp(20px,2.4vw,32px);transition:background .3s}
+.sw-card:hover{background:var(--bg2)}
+.sw-card h3{font-size:clamp(24px,2.2vw,30px);margin-bottom:20px}
+.sw-card ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.sw-card li{display:flex;align-items:center;gap:14px;font-size:17px;font-weight:500}
+.ic{flex:none;width:48px;height:48px;border-radius:11px;display:grid;place-items:center;background:var(--c);color:var(--f,#fff);font:600 18px/1 Inter,Arial,sans-serif;letter-spacing:-.02em;box-shadow:inset 0 0 0 1.5px var(--b,transparent);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.sw-card li:hover .ic{transform:translateY(-3px) rotate(-4deg)}
+.ic-img{background:none;box-shadow:none;border-radius:0;object-fit:contain}
+.ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:900px){.sw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.sw-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* project list */
+.work{padding-top:clamp(80px,10vw,150px);padding-bottom:clamp(60px,8vw,120px)}
+.work h2{font-size:clamp(40px,5vw,72px);margin-bottom:28px}
+.grp-t{font-size:13px;color:var(--mute);padding:26px 0 8px;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .35s cubic-bezier(.2,.7,.2,1),color .3s}
+.row .t{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(30px,4vw,56px);line-height:1.05}
+.row .m{font-size:14px;color:var(--mute);text-align:right}
+.row:hover{padding-left:18px;color:#fff}
+.row:hover .m{color:var(--red)}
+.peek{position:fixed;left:0;top:0;z-index:6;width:min(32vw,420px);aspect-ratio:4/3;object-fit:cover;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.9) rotate(-2deg);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+
+/* group title */
+.gt{padding-top:clamp(90px,12vw,170px);padding-bottom:clamp(30px,4vw,56px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid var(--line)}
+.gt h2{font-size:clamp(64px,13vw,220px);line-height:.85;letter-spacing:-.03em}
+.gt h2 i{font-style:normal;color:transparent;-webkit-text-stroke:1px var(--ink)}
+.gt p{margin:0;color:var(--mute);max-width:26em;text-align:right;font-size:15px}
+
+/* project chapter */
+.chap{padding-top:clamp(56px,7vw,100px)}
+.cov{position:relative;height:min(86vh,900px);min-height:380px;overflow:hidden;margin:0 var(--pad);border-radius:4px;background:var(--bg2)}
+.cov a.ph{position:absolute;inset:-8% 0;display:block}
+.cov img{width:100%;height:100%;object-fit:cover;transform:translateY(var(--py,0px));will-change:transform}
+.cov::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.72) 100%);pointer-events:none}
+.cov-t{position:absolute;z-index:2;left:clamp(18px,3vw,40px);right:clamp(18px,3vw,40px);bottom:clamp(18px,3vw,40px);pointer-events:none}
+.cov-t h3{font-size:clamp(46px,8vw,128px);line-height:.95;letter-spacing:-.02em}
+.cov-t p{margin:10px 0 0;font-size:16px;color:rgba(236,233,228,.85)}
+.win{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:6px 14px;border-radius:99px;background:var(--red);color:#fff;font-size:13px;font-weight:500}
+.info{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px 72px;padding-top:clamp(32px,4vw,56px);padding-bottom:clamp(28px,3vw,44px)}
+.facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;font-size:15px;align-content:start}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.txt p{margin:0 0 1.1em;max-width:62ch;color:#d6d2cc}
+.txt p:first-child{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(22px,2.2vw,30px);line-height:1.25;color:var(--ink)}
+
+/* filmstrip */
+.sh{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:8px;padding-bottom:16px}
+.sh h4{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(24px,2.4vw,34px)}
+.sh h4 span{font-family:Inter,Arial,sans-serif;font-size:14px;color:var(--mute);margin-left:12px;letter-spacing:0}
+.ctl{display:flex;gap:8px;flex:none}
+.ctl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer;transition:background .2s,border-color .2s}
+.ctl button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.strip{--h:clamp(230px,52vh,520px);display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--pad);padding:0 var(--pad) 8px;scrollbar-width:none;cursor:grab;margin-bottom:clamp(28px,4vw,56px)}
+.strip::-webkit-scrollbar{display:none}
+.strip.drag{cursor:grabbing;scroll-snap-type:none}
+.strip figure{flex:none;margin:0;width:min(calc(var(--h) * var(--r)),86vw);scroll-snap-align:start}
+.strip a.ph{display:block;background:var(--bg2);border-radius:3px;overflow:hidden}
+.strip img{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.strip a.ph:hover img{transform:scale(1.03)}
+figcaption{font-size:13px;color:var(--mute);margin-top:10px}
+a.ph{cursor:zoom-in}
+a.ph:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.sub-chap{padding-top:clamp(28px,4vw,48px)}
+
+/* custom cursor */
+.cur{position:fixed;left:0;top:0;z-index:9;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:600;pointer-events:none;opacity:0;transform:scale(.4);transition:opacity .2s,transform .25s cubic-bezier(.2,.7,.2,1)}
+.cur.on{opacity:1;transform:scale(1)}
+.cur.drag{background:var(--red);color:#fff}
+
+/* footer */
+.foot{margin-top:clamp(90px,12vw,170px);border-top:1px solid var(--line);padding-top:clamp(40px,6vw,80px);padding-bottom:40px}
+.foot .big{font-size:clamp(48px,9vw,150px);line-height:.9;letter-spacing:-.02em}
+.foot .row2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:36px;font-size:14px;color:var(--mute)}
+.foot a{text-decoration:none;color:var(--ink)}
+.foot a:hover{color:var(--red)}
+
+/* full-screen viewer */
+.lb{position:fixed;inset:0;z-index:20;background:#050505;color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:12px}
+.lb[hidden]{display:none}
+.lb .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#aaa}
+.lb .stage{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;min-height:0;overflow:hidden}
+.lb img{max-width:100%;max-height:calc(100svh - 130px);margin:auto;object-fit:contain;cursor:zoom-in;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.lb.z img{transform:scale(2.6);cursor:zoom-out;touch-action:none}
+.lb .cap{text-align:center;padding:10px 0 4px;font-size:15px}
+.lb button{background:none;border:0;color:#fff;font:inherit;cursor:pointer;min-width:44px;min-height:44px;border-radius:6px}
+.lb button:hover,.lb button:focus-visible{background:rgba(255,255,255,.12);outline:none}
+.lb .arr{font-size:34px;line-height:1}
+.lb .hint{color:#777;margin-left:14px}
+
+@media (max-width:860px){
+  .info{grid-template-columns:minmax(0,1fr)}
+  .gt{flex-direction:column;align-items:flex-start}
+  .gt p{text-align:left}
+  .htext{grid-template-columns:minmax(0,1fr)}
+  .count{text-align:left}
+}
+@media (max-width:600px){
+  .top nav{gap:4px 14px;font-size:13px}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .row .m{text-align:left}
+  .cov{height:62vh;margin:0}
+  .cov{border-radius:0}
+  .strip{--h:clamp(200px,42vh,360px)}
+  .lb .stage{grid-template-columns:minmax(0,1fr)}
+  .lb .arr{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .slide.on img{animation:none}
+  .dots button.on i::after{animation:none;transform:scaleX(1)}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#">Ilias Gkoumas</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#internship">Internship</a>
+    <a href="#competitions">Competitions</a>
+    <a href="#university">University</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero" aria-label="Selected projects">
+  <h1 class="sr">Ilias Gkoumas, Portfolio</h1>
+  <figure class="slide on" data-name="Echoes of Babel" data-meta="Competition, 2025" data-href="#echoes-of-babel"><img src="images/echoes-of-babel/01.jpg" alt="Echoes of Babel at sunset" fetchpriority="high"></figure>
+  <figure class="slide" data-name="The Locker Symphony" data-meta="Winning competition entry, built, 2025" data-href="#locker-symphony"><img src="images/locker-symphony/built-1.jpg" alt="The built parcel room" loading="lazy"></figure>
+  <figure class="slide" data-name="Castrum Pontis" data-meta="Diploma thesis, 2022" data-href="#castrum-pontis"><img src="images/castrum-pontis/01.jpg" alt="Castrum Pontis" loading="lazy"></figure>
+  <figure class="slide" data-name="25 Pool" data-meta="Internship, Point Architects" data-href="#pool-25"><img src="images/pool-25/01.jpg" alt="25 Pool terrace at sunset" loading="lazy"></figure>
+  <figure class="slide" data-name="The Union" data-meta="University project, 2021" data-href="#the-union"><img src="images/the-union/01.jpg" alt="The Union" loading="lazy"></figure>
+  <div class="htext">
+    <div>
+      <a class="hname serif" id="hName" href="#echoes-of-babel">Echoes of Babel</a>
+      <p class="hmeta" id="hMeta">Competition, 2025</p>
+    </div>
+    <div>
+      <div class="dots" id="dots" role="group" aria-label="Choose project">
+        <button type="button" class="on" aria-label="Echoes of Babel"><i></i></button>
+        <button type="button" aria-label="The Locker Symphony"><i></i></button>
+        <button type="button" aria-label="Castrum Pontis"><i></i></button>
+        <button type="button" aria-label="25 Pool"><i></i></button>
+        <button type="button" aria-label="The Union"><i></i></button>
+      </div>
+      <p class="count" id="count">1 / 5</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTRO ============ -->
+<section class="wrap intro" id="intro">
+  <p class="label">Ilias Gkoumas</p>
+  <p class="statement serif">I am a motivated graduate with a deep passion for architecture and proficiency in various design software. I excel in creating 3D renders of buildings and interior designs, and I am eager to apply my specialized architectural knowledge and excellent communication skills to gain valuable experience in the field of architecture.</p>
+</section>
+
+<section class="wrap sw" id="software" aria-labelledby="swh">
+  <div class="sw-head"><p class="label">Software</p><h2 class="serif" id="swh">The tools behind the work</h2></div>
+  <div class="sw-grid">
+    <div class="sw-card"><h3 class="serif">Drawing and BIM</h3><ul><li><img class="ic ic-img" src="images/icons/autocad.png" alt="" width="48" height="48"><span>AutoCAD</span></li><li><img class="ic ic-img" src="images/icons/archicad.png" alt="" width="48" height="48"><span>ArchiCAD</span></li><li><img class="ic ic-img" src="images/icons/revit.png" alt="" width="48" height="48"><span>Revit</span></li></ul></div>
+    <div class="sw-card"><h3 class="serif">3D and parametric</h3><ul><li><img class="ic ic-img" src="images/icons/rhino.png" alt="" width="48" height="48"><span>Rhino</span></li><li><img class="ic ic-img" src="images/icons/grasshopper.png" alt="" width="48" height="48"><span>Grasshopper</span></li><li><img class="ic ic-img" src="images/icons/sketchup.png" alt="" width="48" height="48"><span>SketchUp</span></li></ul></div>
+    <div class="sw-card"><h3 class="serif">Rendering</h3><ul><li><img class="ic ic-img" src="images/icons/lumion.png" alt="" width="48" height="48"><span>Lumion</span></li><li><img class="ic ic-img" src="images/icons/vray.png" alt="" width="48" height="48"><span>V-Ray</span></li></ul></div>
+    <div class="sw-card"><h3 class="serif">Graphic design</h3><ul><li><img class="ic ic-img" src="images/icons/photoshop.png" alt="" width="48" height="48"><span>Photoshop</span></li><li><img class="ic ic-img" src="images/icons/illustrator.png" alt="" width="48" height="48"><span>Illustrator</span></li><li><img class="ic ic-img" src="images/icons/indesign.png" alt="" width="48" height="48"><span>InDesign</span></li></ul></div>
+    <div class="sw-card"><h3 class="serif">Office</h3><ul><li><img class="ic ic-img" src="images/icons/word.png" alt="" width="48" height="48"><span>Word</span></li><li><img class="ic ic-img" src="images/icons/excel.png" alt="" width="48" height="48"><span>Excel</span></li><li><img class="ic ic-img" src="images/icons/powerpoint.png" alt="" width="48" height="48"><span>PowerPoint</span></li></ul></div>
+    <div class="sw-card"><h3 class="serif">Making</h3><ul><li><span class="ic" style="--c:transparent;--f:#ece9e4;--b:rgba(236,233,228,.45)" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M5 4h16v5H5zM10 9h6l-2 4h-2zM13 13v2M4 21h18M7 21v-3h12v3"/></svg></span><span>3D printing</span></li><li><span class="ic" style="--c:transparent;--f:#ece9e4;--b:rgba(236,233,228,.45)" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M4 22V11l9-6 9 6v11zM4 22h18M10 22v-6h6v6M4 11h18"/></svg></span><span>Model making</span></li></ul></div>
+  </div>
+</section>
+
+<!-- ============ PROJECT LIST ============ -->
+<section class="wrap work" id="work" aria-labelledby="workh">
+  <p class="label" id="workh">Selected work</p>
+  <p class="grp-t">Internship</p>
+  <a class="row" href="#pool-25" data-img="images/pool-25/01-s.jpg"><span class="t">25 Pool</span><span class="m">Point Architects</span></a>
+  <a class="row" href="#house-design" data-img="images/house-design/01-s.jpg"><span class="t">House design</span><span class="m">Point Architects</span></a>
+  <a class="row" href="#mountain-house" data-img="images/mountain-house/01-s.jpg"><span class="t">Mountain House</span><span class="m">Point Architects</span></a>
+  <p class="grp-t">Competitions</p>
+  <a class="row" href="#locker-symphony" data-img="images/locker-symphony/built-1-s.jpg"><span class="t">The Locker Symphony</span><span class="m">Winning entry, built, 2025</span></a>
+  <a class="row" href="#echoes-of-babel" data-img="images/echoes-of-babel/01-s.jpg"><span class="t">Echoes of Babel</span><span class="m">Tiny Library Competition, 2025</span></a>
+  <p class="grp-t">University</p>
+  <a class="row" href="#castrum-pontis" data-img="images/castrum-pontis/01-s.jpg"><span class="t">Castrum Pontis</span><span class="m">Diploma thesis, 2022</span></a>
+  <a class="row" href="#story-of-now" data-img="images/story-of-now/01-s.jpg"><span class="t">Exploring the Story of…Now</span><span class="m">Studio project, 2020</span></a>
+  <a class="row" href="#the-union" data-img="images/the-union/01-s.jpg"><span class="t">The Union</span><span class="m">Studio project, 2021</span></a>
+  <img class="peek" id="peek" alt="" aria-hidden="true">
+</section>
+
+<!-- ============ INTERNSHIP ============ -->
+<section id="internship">
+  <div class="wrap gt"><h2 class="serif">Intern<i>ship</i></h2><p>3D renders made by Ilias Gkoumas for the architectural firm Point Architects in Patras.</p></div>
+
+  <article class="chap" id="pool-25" data-title="25 Pool">
+    <div class="cov"><a class="ph" href="images/pool-25/01.jpg" data-cap="25 Pool, terrace at sunset"><img src="images/pool-25/01.jpg" alt="25 Pool, terrace at sunset" loading="lazy"></a><div class="cov-t"><h3 class="serif">25 Pool</h3><p>Point Architects, Patras</p></div></div>
+    <div class="wrap sh sub-chap"><h4>Renders <span>3 images</span></h4><div class="ctl"><button type="button" aria-label="Previous images">←</button><button type="button" aria-label="Next images">→</button></div></div>
+    <div class="strip"><figure style="--r:1.779"><a class="ph" href="images/pool-25/01.jpg" data-cap="25 Pool, terrace at sunset"><img src="images/pool-25/01-s.jpg" srcset="images/pool-25/01-s.jpg 980w, images/pool-25/01.jpg 980w" sizes="(max-width:600px) 88vw, 925px" alt="25 Pool, terrace at sunset" width="980" height="551" loading="lazy" draggable="false"></a><figcaption>25 Pool, terrace at sunset</figcaption></figure>
+      <figure style="--r:1.778"><a class="ph" href="images/pool-25/02.jpg" data-cap="25 Pool, terrace at night"><img src="images/pool-25/02-s.jpg" srcset="images/pool-25/02-s.jpg 1200w, images/pool-25/02.jpg 1600w" sizes="(max-width:600px) 88vw, 924px" alt="25 Pool, terrace at night" width="1600" height="900" loading="lazy" draggable="false"></a><figcaption>25 Pool, terrace at night</figcaption></figure>
+      <figure style="--r:1.779"><a class="ph" href="images/pool-25/03.jpg" data-cap="25 Pool, entrance at night"><img src="images/pool-25/03-s.jpg" srcset="images/pool-25/03-s.jpg 980w, images/pool-25/03.jpg 980w" sizes="(max-width:600px) 88vw, 925px" alt="25 Pool, entrance at night" width="980" height="551" loading="lazy" draggable="false"></a><figcaption>25 Pool, entrance at night</figcaption></figure></div>
+  </article>
+  <article class="chap" id="house-design" data-title="House design">
+    <div class="cov"><a class="ph" href="images/house-design/01.jpg" data-cap="House design, bedroom"><img src="images/house-design/01.jpg" alt="House design, bedroom" loading="lazy"></a><div class="cov-t"><h3 class="serif">House design</h3><p>Point Architects, Patras</p></div></div>
+    <div class="wrap sh sub-chap"><h4>Renders <span>3 images</span></h4><div class="ctl"><button type="button" aria-label="Previous images">←</button><button type="button" aria-label="Next images">→</button></div></div>
+    <div class="strip"><figure style="--r:1.779"><a class="ph" href="images/house-design/01.jpg" data-cap="House design, bedroom"><img src="images/house-design/01-s.jpg" srcset="images/house-design/01-s.jpg 980w, images/house-design/01.jpg 980w" sizes="(max-width:600px) 88vw, 925px" alt="House design, bedroom" width="980" height="551" loading="lazy" draggable="false"></a><figcaption>House design, bedroom</figcaption></figure>
+      <figure style="--r:1.779"><a class="ph" href="images/house-design/02.jpg" data-cap="House design, kitchen and dining"><img src="images/house-design/02-s.jpg" srcset="images/house-design/02-s.jpg 980w, images/house-design/02.jpg 980w" sizes="(max-width:600px) 88vw, 925px" alt="House design, kitchen and dining" width="980" height="551" loading="lazy" draggable="false"></a><figcaption>House design, kitchen and dining</figcaption></figure>
+      <figure style="--r:1.778"><a class="ph" href="images/house-design/03.jpg" data-cap="House design, entrance"><img src="images/house-design/03-s.jpg" srcset="images/house-design/03-s.jpg 1200w, images/house-design/03.jpg 2000w" sizes="(max-width:600px) 88vw, 924px" alt="House design, entrance" width="2000" height="1125" loading="lazy" draggable="false"></a><figcaption>House design, entrance</figcaption></figure></div>
+  </article>
+  <article class="chap" id="mountain-house" data-title="Mountain House">
+    <div class="cov"><a class="ph" href="images/mountain-house/01.jpg" data-cap="Mountain House, living room"><img src="images/mountain-house/01.jpg" alt="Mountain House, living room" loading="lazy"></a><div class="cov-t"><h3 class="serif">Mountain House</h3><p>Point Architects, Patras</p></div></div>
+    <div class="wrap sh sub-chap"><h4>Renders <span>3 images</span></h4><div class="ctl"><button type="button" aria-label="Previous images">←</button><button type="button" aria-label="Next images">→</button></div></div>
+    <div class="strip"><figure style="--r:1.777"><a class="ph" href="images/mountain-house/01.jpg" data-cap="Mountain House, living room"><img src="images/mountain-house/01-s.jpg" srcset="images/mountain-house/01-s.jpg 1200w, images/mountain-house/01.jpg 2056w" sizes="(max-width:600px) 88vw, 924px" alt="Mountain House, living room" width="2056" height="1157" loading="lazy" draggable="false"></a><figcaption>Mountain House, living room</figcaption></figure>
+      <figure style="--r:1.779"><a class="ph" href="images/mountain-house/02.jpg" data-cap="Mountain House, pergola and pool"><img src="images/mountain-house/02-s.jpg" srcset="images/mountain-house/02-s.jpg 980w, images/mountain-house/02.jpg 980w" sizes="(max-width:600px) 88vw, 925px" alt="Mountain House, pergola and pool" width="980" height="551" loading="lazy" draggable="false"></a><figcaption>Mountain House, pergola and pool</figcaption></figure>
+      <figure style="--r:1.032"><a class="ph" href="images/mountain-house/03.jpg" data-cap="Mountain House, top view"><img src="images/mountain-house/03-s.jpg" srcset="images/mountain-house/03-s.jpg 980w, images/mountain-house/03.jpg 980w" sizes="(max-width:600px) 88vw, 536px" alt="Mountain House, top view" width="980" height="950" loading="lazy" draggable="false"></a><figcaption>Mountain House, top view</figcaption></figure></div>
+  </article>
+</section>
+
+<!-- ============ COMPETITIONS ============ -->
+<section id="competitions">
+  <div class="wrap gt"><h2 class="serif">Compe<i>titions</i></h2><p>Architectural design competitions entered by Ilias Gkoumas.</p></div>
+
+  <article class="chap" id="locker-symphony" data-title="The Locker Symphony">
+    <div class="cov"><a class="ph" href="images/locker-symphony/01.jpg" data-cap="The Locker Symphony, front view at night"><img src="images/locker-symphony/01.jpg" alt="The Locker Symphony, front view at night" loading="lazy"></a><div class="cov-t"><span class="win">Winning entry, built</span><h3 class="serif">The Locker Symphony</h3><p>Room to Deliver</p></div></div>
+    <div class="wrap info">
+      <dl class="facts"><dt>Competition</dt><dd>Room to Deliver: Post Room Design Challenge</dd><dt>Organised by</dt><dd>LOFT and Parcel SafePlace</dd><dt>Year</dt><dd>2025</dd><dt>Result</dt><dd>Winning entry, built</dd><dt>Designed by</dt><dd>Ilias Gkoumas</dd></dl>
+      <div class="txt">
+        <p>The design of the parcel room takes inspiration from the De Stijl art movement, renowned for its geometric abstraction, clean lines and bold primary colours.</p>
+        <p>The room is structured as a Mondrian-inspired grid: the black steel framing forms the backbone of the system, while red, yellow and blue panels form parcel lockers of small, medium and large sizes, making it easy for residents to locate and retrieve their parcels. Within the compact 2.20&nbsp;m × 1.20&nbsp;m footprint, lockers at varying heights and an obstacle-free layout keep the space accessible for all. Recyclable steel, low-VOC paints and energy-efficient LED motion-sensor lighting make the design durable and sustainable.</p>
+        <p>The design won the Room to Deliver competition, organised by LOFT and Parcel SafePlace, and was built at full scale in LOFT's showroom in Manchester.</p>
+      </div>
+    </div>
+    <div class="wrap sh"><h4>The built room <span>LOFT showroom, Manchester</span></h4><div class="ctl"><button type="button" aria-label="Previous images">←</button><button type="button" aria-label="Next images">→</button></div></div>
+    <div class="strip"><figure style="--r:1.503"><a class="ph" href="images/locker-symphony/built-1.jpg" data-cap="The built parcel room, LOFT showroom, Manchester"><img src="images/locker-symphony/built-1-s.jpg" srcset="images/locker-symphony/built-1-s.jpg 1200w, images/locker-symphony/built-1.jpg 2400w" sizes="(max-width:600px) 88vw, 782px" alt="The built parcel room, LOFT showroom, Manchester" width="4500" height="2994" loading="lazy" draggable="false"></a><figcaption>The built parcel room, LOFT showroom, Manchester</figcaption></figure>
+      <figure style="--r:1.503"><a class="ph" href="images/locker-symphony/built-2.jpg" data-cap="The built lockers, LOFT showroom, Manchester"><img src="images/locker-symphony/built-2-s.jpg" srcset="images/locker-symphony/built-2-s.jpg 1200w, images/locker-symphony/built-2.jpg 2400w" sizes="(max-width:600px) 88vw, 782px" alt="The built lockers, LOFT showroom, Manchester" width="4500" height="2994" loading="lazy" draggable="false"></a><figcaption>The built lockers, LOFT showroom, Manchester</figcaption></figure></div>
+    <div class="wrap sh"><h4>Design <span>Renders, drawings and poster</span></h4><div class="ctl"><button type="button" aria-label="Previous images">←</button><button type="button" aria-label="Next images">→</button></div></div>
+    <div class="strip"><figure style="--r:0.933"><a class="ph" href="images/locker-symphony/02.jpg" data-cap="Front view, day"><img src="images/locker-symphony/02-s.jpg" srcset="images/locker-symphony/02-s.jpg 912w, images/locker-symphony/02.jpg 912w" sizes="(max-width:600px) 88vw, 485px" alt="Front view, day" width="912" height="977" loading="lazy" draggable="false"></a><figcaption>Front view, day</figcaption></figure>
+      <figure style="--r:1.003"><a class="ph" href="images/locker-symphony/03.jpg" data-cap="Front view, sketch"><img src="images/locker-symphony/03-s.jpg" srcset="images/locker-symphony/03-s.jpg 980w, images/locker-symphony/03.jpg 980w" sizes="(max-width:600px) 88vw, 522px" alt="Front view, sketch" width="980" height="977" loading="lazy" draggable="false"></a><figcaption>Front view, sketch</figcaption></figure>
+      <figure style="--r:2.025"><a class="ph" href="images/locker-symphony/04.jpg" data-cap="Perspective view, day"><img src="images/locker-symphony/04-s.jpg" srcset="images/locker-symphony/04-s.jpg 1200w, images/locker-symphony/04.jpg 1920w" sizes="(max-width:600px) 88vw, 1053px" alt="Perspective view, day" width="1920" height="948" loading="lazy" draggable="false"></a><figcaption>Perspective view, day</figcaption></figure>
+      <figure style="--r:2.025"><a class="ph" href="images/locker-symphony/05.jpg" data-cap="Opened boxes for parcels"><img src="images/locker-symphony/05-s.jpg" srcset="images/locker-symphony/05-s.jpg 1200w, images/locker-symphony/05.jpg 1920w" sizes="(max-width:600px) 88vw, 1053px" alt="Opened boxes for parcels" width="1920" height="948" loading="lazy" draggable="false"></a><figcaption>Opened boxes for parcels</figcaption></figure>
+      <figure style="--r:2.135"><a class="ph" href="images/locker-symphony/06.jpg" data-cap="Deconstructed view"><img src="images/locker-symphony/06-s.jpg" srcset="images/locker-symphony/06-s.jpg 1108w, images/locker-symphony/06.jpg 1108w" sizes="(max-width:600px) 88vw, 1110px" alt="Deconstructed view" width="1108" height="519" loading="lazy" draggable="false"></a><figcaption>Deconstructed view</figcaption></figure>
+      <figure style="--r:0.456"><a class="ph" href="images/locker-symphony/07.jpg" data-cap="Diagrammatic floor plan, front and side view"><img src="images/locker-symphony/07-s.jpg" srcset="images/locker-symphony/07-s.jpg 547w, images/locker-symphony/07.jpg 1095w" sizes="(max-width:600px) 88vw, 237px" alt="Diagrammatic floor plan, front and side view" width="1453" height="3185" loading="lazy" draggable="false"></a><figcaption>Diagrammatic floor plan, front and side view</figcaption></figure>
+      <figure style="--r:1.009"><a class="ph" href="images/locker-symphony/08.jpg" data-cap="Inspiration: Piet Mondrian, 1921"><img src="images/locker-symphony/08-s.jpg" srcset="images/locker-symphony/08-s.jpg 893w, images/locker-symphony/08.jpg 893w" sizes="(max-width:600px) 88vw, 525px" alt="Inspiration: Piet Mondrian, 1921" width="893" height="885" loading="lazy" draggable="false"></a><figcaption>Inspiration: Piet Mondrian, 1921</figcaption></figure>
+      <figure style="--r:0.707"><a class="ph" href="images/locker-symphony/09.jpg" data-cap="Competition poster"><img src="images/locker-symphony/09-s.jpg" srcset="images/locker-symphony/09-s.jpg 849w, images/locker-symphony/09.jpg 1697w" sizes="(max-width:600px) 88vw, 368px" alt="Competition poster" width="4961" height="7016" loading="lazy" draggable="false"></a><figcaption>Competition poster</figcaption></figure></div>
+  </article>
+
+  <article class="chap" id="echoes-of-babel" data-title="Echoes of Babel">
+    <div class="cov"><a class="ph" href="images/echoes-of-babel/01.jpg" data-cap="Echoes of Babel at sunset"><img src="images/echoes-of-babel/01.jpg" alt="Echoes of Babel at sunset" loading="lazy"></a><div class="cov-t"><h3 class="serif">Echoes of Babel</h3><p>A floating library for Lagos Lagoon</p></div></div>
+    <div class="wrap info">
+      <dl class="facts"><dt>Competition</dt><dd>Tiny Library Competition</dd><dt>Year</dt><dd>2025</dd><dt>Place</dt><dd>Lagos Lagoon, Nigeria</dd><dt>Designed by</dt><dd>Ilias Gkoumas</dd></dl>
+      <div class="txt">
+        <p>A floating, modular and community-centered library that reimagines the library as a space where stories are not only read, but spoken and recorded.</p>
+        <p>Echoes of Babel emphasizes the oral traditions of the Nigerian people. The structure rests on hexagonal platforms inspired by Borges' Library of Babel, each serving a distinct function: a library hall for reading and study, an audio room where people gather around a central fire to listen to audiobooks, a recording studio for preserving oral histories and a reception/WC unit, all linked by wooden water bridges. Built from iroko wood frames and plywood paneling, the structure floats on 220-litre barrel drums, adapting to the lagoon's changing tides.</p>
+      </div>
+    </div>
+    <div class="wrap sh"><h4>Drawings and views <span>18 images</span></h4><div class="ctl"><button type="button" aria-label="Previous images">←</button><button type="button" aria-label="Next images">→</button></div></div>
+    <div class="strip"><figure style="--r:1.778"><a class="ph" href="images/echoes-of-babel/02.jpg" data-cap="Master plan"><img src="images/echoes-of-babel/02-s.jpg" srcset="images/echoes-of-babel/02-s.jpg 1200w, images/echoes-of-babel/02.jpg 1920w" sizes="(max-width:600px) 88vw, 924px" alt="Master plan" width="1920" height="1080" loading="lazy" draggable="false"></a><figcaption>Master plan</figcaption></figure>
+      <figure style="--r:1.110"><a class="ph" href="images/echoes-of-babel/03.jpg" data-cap="Site plan"><img src="images/echoes-of-babel/03-s.jpg" srcset="images/echoes-of-babel/03-s.jpg 699w, images/echoes-of-babel/03.jpg 699w" sizes="(max-width:600px) 88vw, 577px" alt="Site plan" width="699" height="630" loading="lazy" draggable="false"></a><figcaption>Site plan</figcaption></figure>
+      <figure style="--r:1.999"><a class="ph" href="images/echoes-of-babel/04.jpg" data-cap="Bird&#x27;s eye view"><img src="images/echoes-of-babel/04-s.jpg" srcset="images/echoes-of-babel/04-s.jpg 1200w, images/echoes-of-babel/04.jpg 1647w" sizes="(max-width:600px) 88vw, 1039px" alt="Bird&#x27;s eye view" width="1647" height="824" loading="lazy" draggable="false"></a><figcaption>Bird&#x27;s eye view</figcaption></figure>
+      <figure style="--r:1.778"><a class="ph" href="images/echoes-of-babel/05.jpg" data-cap="Library hall"><img src="images/echoes-of-babel/05-s.jpg" srcset="images/echoes-of-babel/05-s.jpg 1200w, images/echoes-of-babel/05.jpg 1920w" sizes="(max-width:600px) 88vw, 924px" alt="Library hall" width="1920" height="1080" loading="lazy" draggable="false"></a><figcaption>Library hall</figcaption></figure>
+      <figure style="--r:1.778"><a class="ph" href="images/echoes-of-babel/06.jpg" data-cap="Reception"><img src="images/echoes-of-babel/06-s.jpg" srcset="images/echoes-of-babel/06-s.jpg 1200w, images/echoes-of-babel/06.jpg 1920w" sizes="(max-width:600px) 88vw, 924px" alt="Reception" width="1920" height="1080" loading="lazy" draggable="false"></a><figcaption>Reception</figcaption></figure>
+      <figure style="--r:1.778"><a class="ph" href="images/echoes-of-babel/07.jpg" data-cap="Audio room"><img src="images/echoes-of-babel/07-s.jpg" srcset="images/echoes-of-babel/07-s.jpg 1200w, images/echoes-of-babel/07.jpg 1920w" sizes="(max-width:600px) 88vw, 924px" alt="Audio room" width="1920" height="1080" loading="lazy" draggable="false"></a><figcaption>Audio room</figcaption></figure>
+      <figure style="--r:1.778"><a class="ph" href="images/echoes-of-babel/08.jpg" data-cap="Square"><img src="images/echoes-of-babel/08-s.jpg" srcset="images/echoes-of-babel/08-s.jpg 1200w, images/echoes-of-babel/08.jpg 1920w" sizes="(max-width:600px) 88vw, 924px" alt="Square" width="1920" height="1080" loading="lazy" draggable="false"></a><figcaption>Square</figcaption></figure>
+      <figure style="--r:1.000"><a class="ph" href="images/echoes-of-babel/09.jpg" data-cap="Reception and WC, plan"><img src="images/echoes-of-babel/09-s.jpg" srcset="images/echoes-of-babel/09-s.jpg 519w, images/echoes-of-babel/09.jpg 519w" sizes="(max-width:600px) 88vw, 520px" alt="Reception and WC, plan" width="519" height="519" loading="lazy" draggable="false"></a><figcaption>Reception and WC, plan</figcaption></figure>
+      <figure style="--r:1.418"><a class="ph" href="images/echoes-of-babel/10.jpg" data-cap="Reception and WC, section"><img src="images/echoes-of-babel/10-s.jpg" srcset="images/echoes-of-babel/10-s.jpg 736w, images/echoes-of-babel/10.jpg 736w" sizes="(max-width:600px) 88vw, 737px" alt="Reception and WC, section" width="736" height="519" loading="lazy" draggable="false"></a><figcaption>Reception and WC, section</figcaption></figure>
+      <figure style="--r:1.000"><a class="ph" href="images/echoes-of-babel/11.jpg" data-cap="Library, plan"><img src="images/echoes-of-babel/11-s.jpg" srcset="images/echoes-of-babel/11-s.jpg 519w, images/echoes-of-babel/11.jpg 519w" sizes="(max-width:600px) 88vw, 520px" alt="Library, plan" width="519" height="519" loading="lazy" draggable="false"></a><figcaption>Library, plan</figcaption></figure>
+      <figure style="--r:1.418"><a class="ph" href="images/echoes-of-babel/12.jpg" data-cap="Library, section"><img src="images/echoes-of-babel/12-s.jpg" srcset="images/echoes-of-babel/12-s.jpg 736w, images/echoes-of-babel/12.jpg 736w" sizes="(max-width:600px) 88vw, 737px" alt="Library, section" width="736" height="519" loading="lazy" draggable="false"></a><figcaption>Library, section</figcaption></figure>
+      <figure style="--r:1.000"><a class="ph" href="images/echoes-of-babel/13.jpg" data-cap="Audio room, plan"><img src="images/echoes-of-babel/13-s.jpg" srcset="images/echoes-of-babel/13-s.jpg 519w, images/echoes-of-babel/13.jpg 519w" sizes="(max-width:600px) 88vw, 520px" alt="Audio room, plan" width="519" height="519" loading="lazy" draggable="false"></a><figcaption>Audio room, plan</figcaption></figure>
+      <figure style="--r:1.418"><a class="ph" href="images/echoes-of-babel/14.jpg" data-cap="Audio room, section"><img src="images/echoes-of-babel/14-s.jpg" srcset="images/echoes-of-babel/14-s.jpg 736w, images/echoes-of-babel/14.jpg 736w" sizes="(max-width:600px) 88vw, 737px" alt="Audio room, section" width="736" height="519" loading="lazy" draggable="false"></a><figcaption>Audio room, section</figcaption></figure>
+      <figure style="--r:0.977"><a class="ph" href="images/echoes-of-babel/15.jpg" data-cap="Recording room, plan"><img src="images/echoes-of-babel/15-s.jpg" srcset="images/echoes-of-babel/15-s.jpg 507w, images/echoes-of-babel/15.jpg 507w" sizes="(max-width:600px) 88vw, 508px" alt="Recording room, plan" width="507" height="519" loading="lazy" draggable="false"></a><figcaption>Recording room, plan</figcaption></figure>
+      <figure style="--r:1.386"><a class="ph" href="images/echoes-of-babel/16.jpg" data-cap="Recording room, section"><img src="images/echoes-of-babel/16-s.jpg" srcset="images/echoes-of-babel/16-s.jpg 718w, images/echoes-of-babel/16.jpg 718w" sizes="(max-width:600px) 88vw, 721px" alt="Recording room, section" width="718" height="518" loading="lazy" draggable="false"></a><figcaption>Recording room, section</figcaption></figure>
+      <figure style="--r:1.307"><a class="ph" href="images/echoes-of-babel/17.jpg" data-cap="Detail section"><img src="images/echoes-of-babel/17-s.jpg" srcset="images/echoes-of-babel/17-s.jpg 1200w, images/echoes-of-babel/17.jpg 1260w" sizes="(max-width:600px) 88vw, 680px" alt="Detail section" width="1260" height="964" loading="lazy" draggable="false"></a><figcaption>Detail section</figcaption></figure>
+      <figure style="--r:1.778"><a class="ph" href="images/echoes-of-babel/18.jpg" data-cap="Sunrise"><img src="images/echoes-of-babel/18-s.jpg" srcset="images/echoes-of-babel/18-s.jpg 1200w, images/echoes-of-babel/18.jpg 1920w" sizes="(max-width:600px) 88vw, 924px" alt="Sunrise" width="1920" height="1080" loading="lazy" draggable="false"></a><figcaption>Sunrise</figcaption></figure>
+      <figure style="--r:1.778"><a class="ph" href="images/echoes-of-babel/19.jpg" data-cap="Audio room at sunset"><img src="images/echoes-of-babel/19-s.jpg" srcset="images/echoes-of-babel/19-s.jpg 1200w, images/echoes-of-babel/19.jpg 1920w" sizes="(max-width:600px) 88vw, 924px" alt="Audio room at sunset" width="1920" height="1080" loading="lazy" draggable="false"></a><figcaption>Audio room at sunset</figcaption></figure></div>
+  </article>
+</section>
+
+<!-- ============ UNIVERSITY ============ -->
+<section id="university">
+  <div class="wrap gt"><h2 class="serif">Univer<i>sity</i></h2><p>Diploma thesis and studio projects at the University of Patras, 2020 to 2022.</p></div>
+
+  <article class="chap" id="castrum-pontis" data-title="Castrum Pontis">
+    <div class="cov"><a class="ph" href="images/castrum-pontis/01.jpg" data-cap="Castrum Pontis"><img src="images/castrum-pontis/01.jpg" alt="Castrum Pontis" loading="lazy"></a><div class="cov-t"><h3 class="serif">Castrum Pontis</h3><p>The Spirit of Euripous</p></div></div>
+    <div class="wrap info">
+      <dl class="facts"><dt>Type</dt><dd>Diploma thesis</dd><dt>Year</dt><dd>2022</dd><dt>Place</dt><dd>Chalkida, Greece</dd><dt>By</dt><dd>Ilias Gkoumas</dd></dl>
+      <div class="txt">
+        <p>Every independent entity possesses its own spirit, which breathes life into people and places.</p>
+        <p>History plays a pivotal role in strengthening this spirit within a location. In the case of Chalkida, the city lost a significant part of its historical essence during the late 19th and early 20th centuries when its medieval fortifications were dismantled by the city administration.</p>
+        <p>The objective of this thesis is to celebrate Chalkida's history and rekindle the spirit of the place by highlighting the surviving portions of the fortifications. The proposed intervention includes information pavilions, exhibition spaces, a theater, and a network of pathways, all designed to serve as a reminder to both residents and visitors of the fortifications' historical significance and their crucial role in defining the identity of the place. The primary goal of these elements is to unveil the truth.</p>
+      </div>
+    </div>
+    <div class="wrap sh"><h4>Drawings and views <span>15 images</span></h4><div class="ctl"><button type="button" aria-label="Previous images">←</button><button type="button" aria-label="Next images">→</button></div></div>
+    <div class="strip"><figure style="--r:0.707"><a class="ph" href="images/castrum-pontis/02.jpg" data-cap="Topographic plan with fortification"><img src="images/castrum-pontis/02-s.jpg" srcset="images/castrum-pontis/02-s.jpg 849w, images/castrum-pontis/02.jpg 1697w" sizes="(max-width:600px) 88vw, 368px" alt="Topographic plan with fortification" width="3508" height="4961" loading="lazy" draggable="false"></a><figcaption>Topographic plan with fortification</figcaption></figure>
+      <figure style="--r:0.935"><a class="ph" href="images/castrum-pontis/03.jpg" data-cap="Existing general plan"><img src="images/castrum-pontis/03-s.jpg" srcset="images/castrum-pontis/03-s.jpg 1123w, images/castrum-pontis/03.jpg 2245w" sizes="(max-width:600px) 88vw, 486px" alt="Existing general plan" width="3508" height="3750" loading="lazy" draggable="false"></a><figcaption>Existing general plan</figcaption></figure>
+      <figure style="--r:0.639"><a class="ph" href="images/castrum-pontis/04.jpg" data-cap="Park plan"><img src="images/castrum-pontis/04-s.jpg" srcset="images/castrum-pontis/04-s.jpg 767w, images/castrum-pontis/04.jpg 1534w" sizes="(max-width:600px) 88vw, 332px" alt="Park plan" width="3171" height="4961" loading="lazy" draggable="false"></a><figcaption>Park plan</figcaption></figure>
+      <figure style="--r:2.025"><a class="ph" href="images/castrum-pontis/05.jpg" data-cap="Pavilions"><img src="images/castrum-pontis/05-s.jpg" srcset="images/castrum-pontis/05-s.jpg 1200w, images/castrum-pontis/05.jpg 1920w" sizes="(max-width:600px) 88vw, 1053px" alt="Pavilions" width="1920" height="948" loading="lazy" draggable="false"></a><figcaption>Pavilions</figcaption></figure>
+      <figure style="--r:2.025"><a class="ph" href="images/castrum-pontis/06.jpg" data-cap="Platforms"><img src="images/castrum-pontis/06-s.jpg" srcset="images/castrum-pontis/06-s.jpg 1200w, images/castrum-pontis/06.jpg 1920w" sizes="(max-width:600px) 88vw, 1053px" alt="Platforms" width="1920" height="948" loading="lazy" draggable="false"></a><figcaption>Platforms</figcaption></figure>
+      <figure style="--r:2.133"><a class="ph" href="images/castrum-pontis/07.jpg" data-cap="Theater"><img src="images/castrum-pontis/07-s.jpg" srcset="images/castrum-pontis/07-s.jpg 1200w, images/castrum-pontis/07.jpg 1920w" sizes="(max-width:600px) 88vw, 1109px" alt="Theater" width="1920" height="900" loading="lazy" draggable="false"></a><figcaption>Theater</figcaption></figure>
+      <figure style="--r:1.355"><a class="ph" href="images/castrum-pontis/08.jpg" data-cap="Upper exhibition space plan"><img src="images/castrum-pontis/08-s.jpg" srcset="images/castrum-pontis/08-s.jpg 1200w, images/castrum-pontis/08.jpg 2400w" sizes="(max-width:600px) 88vw, 705px" alt="Upper exhibition space plan" width="4753" height="3508" loading="lazy" draggable="false"></a><figcaption>Upper exhibition space plan</figcaption></figure>
+      <figure style="--r:2.025"><a class="ph" href="images/castrum-pontis/09.jpg" data-cap="Upper exhibition space"><img src="images/castrum-pontis/09-s.jpg" srcset="images/castrum-pontis/09-s.jpg 1200w, images/castrum-pontis/09.jpg 1920w" sizes="(max-width:600px) 88vw, 1053px" alt="Upper exhibition space" width="1920" height="948" loading="lazy" draggable="false"></a><figcaption>Upper exhibition space</figcaption></figure>
+      <figure style="--r:2.078"><a class="ph" href="images/castrum-pontis/10.jpg" data-cap="Platforms and café"><img src="images/castrum-pontis/10-s.jpg" srcset="images/castrum-pontis/10-s.jpg 1200w, images/castrum-pontis/10.jpg 1920w" sizes="(max-width:600px) 88vw, 1081px" alt="Platforms and café" width="1920" height="924" loading="lazy" draggable="false"></a><figcaption>Platforms and café</figcaption></figure>
+      <figure style="--r:1.355"><a class="ph" href="images/castrum-pontis/11.jpg" data-cap="Lower exhibition space plan"><img src="images/castrum-pontis/11-s.jpg" srcset="images/castrum-pontis/11-s.jpg 1200w, images/castrum-pontis/11.jpg 2400w" sizes="(max-width:600px) 88vw, 705px" alt="Lower exhibition space plan" width="4753" height="3508" loading="lazy" draggable="false"></a><figcaption>Lower exhibition space plan</figcaption></figure>
+      <figure style="--r:2.000"><a class="ph" href="images/castrum-pontis/12.jpg" data-cap="Lower exhibition space"><img src="images/castrum-pontis/12-s.jpg" srcset="images/castrum-pontis/12-s.jpg 1200w, images/castrum-pontis/12.jpg 1920w" sizes="(max-width:600px) 88vw, 1040px" alt="Lower exhibition space" width="1920" height="960" loading="lazy" draggable="false"></a><figcaption>Lower exhibition space</figcaption></figure>
+      <figure style="--r:1.778"><a class="ph" href="images/castrum-pontis/13.jpg" data-cap="Axonometric section"><img src="images/castrum-pontis/13-s.jpg" srcset="images/castrum-pontis/13-s.jpg 1200w, images/castrum-pontis/13.jpg 1920w" sizes="(max-width:600px) 88vw, 924px" alt="Axonometric section" width="1920" height="1080" loading="lazy" draggable="false"></a><figcaption>Axonometric section</figcaption></figure>
+      <figure style="--r:1.774"><a class="ph" href="images/castrum-pontis/14.jpg" data-cap="Platforms section"><img src="images/castrum-pontis/14-s.jpg" srcset="images/castrum-pontis/14-s.jpg 933w, images/castrum-pontis/14.jpg 933w" sizes="(max-width:600px) 88vw, 922px" alt="Platforms section" width="933" height="526" loading="lazy" draggable="false"></a><figcaption>Platforms section</figcaption></figure>
+      <figure style="--r:1.777"><a class="ph" href="images/castrum-pontis/15.jpg" data-cap="Theater section"><img src="images/castrum-pontis/15-s.jpg" srcset="images/castrum-pontis/15-s.jpg 1200w, images/castrum-pontis/15.jpg 2400w" sizes="(max-width:600px) 88vw, 924px" alt="Theater section" width="4961" height="2791" loading="lazy" draggable="false"></a><figcaption>Theater section</figcaption></figure>
+      <figure style="--r:1.778"><a class="ph" href="images/castrum-pontis/16.jpg" data-cap="Pavilions front view"><img src="images/castrum-pontis/16-s.jpg" srcset="images/castrum-pontis/16-s.jpg 727w, images/castrum-pontis/16.jpg 727w" sizes="(max-width:600px) 88vw, 924px" alt="Pavilions front view" width="727" height="409" loading="lazy" draggable="false"></a><figcaption>Pavilions front view</figcaption></figure></div>
+  </article>
+
+  <article class="chap" id="story-of-now" data-title="Exploring the Story of…Now">
+    <div class="cov"><a class="ph" href="images/story-of-now/01.jpg" data-cap="Exploring the Story of…Now"><img src="images/story-of-now/01.jpg" alt="Exploring the Story of…Now" loading="lazy"></a><div class="cov-t"><h3 class="serif">Exploring the Story of…Now</h3><p>Apartment building in the old port of Patras</p></div></div>
+    <div class="wrap info">
+      <dl class="facts"><dt>Type</dt><dd>University project</dd><dt>Year</dt><dd>2020</dd><dt>Place</dt><dd>Patras, Greece</dd><dt>By</dt><dd>Ilias Gkoumas, Stella Vougiouka</dd></dl>
+      <div class="txt">
+        <p>An apartment building in Patras' old port, shaped by the experiences of the Covid-19 quarantine.</p>
+        <p>The project explored mediated reality, catharsis, and dreams. Three distinct dwelling types embodied these concepts and were integrated into a concrete structure. The building's design transitioned from mediated reality on the lower floors, featuring large screens, to catharsis on the fourth floor, focusing on clarity and nature, and concluded with a dream-like ambiance on the upper floors. A connecting ramp guided people through these spaces, offering an immersive journey through the essence of our recent shared experiences.</p>
+      </div>
+    </div>
+    <div class="wrap sh"><h4>Drawings and views <span>12 images</span></h4><div class="ctl"><button type="button" aria-label="Previous images">←</button><button type="button" aria-label="Next images">→</button></div></div>
+    <div class="strip"><figure style="--r:1.782"><a class="ph" href="images/story-of-now/02.jpg" data-cap="Topographic plan"><img src="images/story-of-now/02-s.jpg" srcset="images/story-of-now/02-s.jpg 800w, images/story-of-now/02.jpg 800w" sizes="(max-width:600px) 88vw, 927px" alt="Topographic plan" width="800" height="449" loading="lazy" draggable="false"></a><figcaption>Topographic plan</figcaption></figure>
+      <figure style="--r:1.779"><a class="ph" href="images/story-of-now/03.jpg" data-cap="Axonometric"><img src="images/story-of-now/03-s.jpg" srcset="images/story-of-now/03-s.jpg 966w, images/story-of-now/03.jpg 966w" sizes="(max-width:600px) 88vw, 925px" alt="Axonometric" width="966" height="543" loading="lazy" draggable="false"></a><figcaption>Axonometric</figcaption></figure>
+      <figure style="--r:1.739"><a class="ph" href="images/story-of-now/04.jpg" data-cap="Section"><img src="images/story-of-now/04-s.jpg" srcset="images/story-of-now/04-s.jpg 1200w, images/story-of-now/04.jpg 2400w" sizes="(max-width:600px) 88vw, 904px" alt="Section" width="5456" height="3137" loading="lazy" draggable="false"></a><figcaption>Section</figcaption></figure>
+      <figure style="--r:2.078"><a class="ph" href="images/story-of-now/05.jpg" data-cap="First floor plan"><img src="images/story-of-now/05-s.jpg" srcset="images/story-of-now/05-s.jpg 1200w, images/story-of-now/05.jpg 2400w" sizes="(max-width:600px) 88vw, 1080px" alt="First floor plan" width="5456" height="2626" loading="lazy" draggable="false"></a><figcaption>First floor plan</figcaption></figure>
+      <figure style="--r:2.623"><a class="ph" href="images/story-of-now/06.jpg" data-cap="Fourth floor plan"><img src="images/story-of-now/06-s.jpg" srcset="images/story-of-now/06-s.jpg 1200w, images/story-of-now/06.jpg 2400w" sizes="(max-width:600px) 88vw, 1200px" alt="Fourth floor plan" width="5456" height="2080" loading="lazy" draggable="false"></a><figcaption>Fourth floor plan</figcaption></figure>
+      <figure style="--r:1.975"><a class="ph" href="images/story-of-now/07.jpg" data-cap="Fifth floor plan"><img src="images/story-of-now/07-s.jpg" srcset="images/story-of-now/07-s.jpg 1200w, images/story-of-now/07.jpg 2400w" sizes="(max-width:600px) 88vw, 1027px" alt="Fifth floor plan" width="5456" height="2762" loading="lazy" draggable="false"></a><figcaption>Fifth floor plan</figcaption></figure>
+      <figure style="--r:1.414"><a class="ph" href="images/story-of-now/08.jpg" data-cap="First room type"><img src="images/story-of-now/08-s.jpg" srcset="images/story-of-now/08-s.jpg 1200w, images/story-of-now/08.jpg 2400w" sizes="(max-width:600px) 88vw, 735px" alt="First room type" width="5456" height="3858" loading="lazy" draggable="false"></a><figcaption>First room type</figcaption></figure>
+      <figure style="--r:1.414"><a class="ph" href="images/story-of-now/09.jpg" data-cap="Second room type"><img src="images/story-of-now/09-s.jpg" srcset="images/story-of-now/09-s.jpg 1200w, images/story-of-now/09.jpg 2400w" sizes="(max-width:600px) 88vw, 735px" alt="Second room type" width="5456" height="3858" loading="lazy" draggable="false"></a><figcaption>Second room type</figcaption></figure>
+      <figure style="--r:1.414"><a class="ph" href="images/story-of-now/10.jpg" data-cap="Third room type"><img src="images/story-of-now/10-s.jpg" srcset="images/story-of-now/10-s.jpg 1200w, images/story-of-now/10.jpg 2400w" sizes="(max-width:600px) 88vw, 735px" alt="Third room type" width="5456" height="3858" loading="lazy" draggable="false"></a><figcaption>Third room type</figcaption></figure>
+      <figure style="--r:1.778"><a class="ph" href="images/story-of-now/11.jpg" data-cap="First floor communal spaces"><img src="images/story-of-now/11-s.jpg" srcset="images/story-of-now/11-s.jpg 1191w, images/story-of-now/11.jpg 1191w" sizes="(max-width:600px) 88vw, 924px" alt="First floor communal spaces" width="1191" height="670" loading="lazy" draggable="false"></a><figcaption>First floor communal spaces</figcaption></figure>
+      <figure style="--r:1.778"><a class="ph" href="images/story-of-now/12.jpg" data-cap="Fourth floor communal spaces"><img src="images/story-of-now/12-s.jpg" srcset="images/story-of-now/12-s.jpg 1191w, images/story-of-now/12.jpg 1191w" sizes="(max-width:600px) 88vw, 924px" alt="Fourth floor communal spaces" width="1191" height="670" loading="lazy" draggable="false"></a><figcaption>Fourth floor communal spaces</figcaption></figure>
+      <figure style="--r:1.778"><a class="ph" href="images/story-of-now/13.jpg" data-cap="Sixth floor communal spaces"><img src="images/story-of-now/13-s.jpg" srcset="images/story-of-now/13-s.jpg 1191w, images/story-of-now/13.jpg 1191w" sizes="(max-width:600px) 88vw, 924px" alt="Sixth floor communal spaces" width="1191" height="670" loading="lazy" draggable="false"></a><figcaption>Sixth floor communal spaces</figcaption></figure></div>
+  </article>
+
+  <article class="chap" id="the-union" data-title="The Union">
+    <div class="cov"><a class="ph" href="images/the-union/01.jpg" data-cap="The Union"><img src="images/the-union/01.jpg" alt="The Union" loading="lazy"></a><div class="cov-t"><h3 class="serif">The Union</h3><p>A train station for the University of Patras campus</p></div></div>
+    <div class="wrap info">
+      <dl class="facts"><dt>Type</dt><dd>University project</dd><dt>Year</dt><dd>2021</dd><dt>Place</dt><dd>Rio, Patras, Greece</dd><dt>By</dt><dd>Ilias Gkoumas, Loukia Sarlani</dd></dl>
+      <div class="txt">
+        <p>A train station designed to transcend the traditional notion of a station: a social hub between the university and the residents of Rio.</p>
+        <p>The station's unique architectural design features inviting curves, symbolizing "hugs," fostering connections between students and the local community. The ground floor incorporates essential facilities like kiosks and storage, along with a welcoming refreshment area. The upper level is dedicated to waiting and train access, with elevated tracks. Abundant windows flood the space with natural light, ensuring a vibrant and open atmosphere.</p>
+      </div>
+    </div>
+    <div class="wrap sh"><h4>Drawings and views <span>9 images</span></h4><div class="ctl"><button type="button" aria-label="Previous images">←</button><button type="button" aria-label="Next images">→</button></div></div>
+    <div class="strip"><figure style="--r:1.414"><a class="ph" href="images/the-union/02.jpg" data-cap="Topographic plan"><img src="images/the-union/02-s.jpg" srcset="images/the-union/02-s.jpg 1200w, images/the-union/02.jpg 2400w" sizes="(max-width:600px) 88vw, 735px" alt="Topographic plan" width="5456" height="3858" loading="lazy" draggable="false"></a><figcaption>Topographic plan</figcaption></figure>
+      <figure style="--r:1.414"><a class="ph" href="images/the-union/03.jpg" data-cap="General plan"><img src="images/the-union/03-s.jpg" srcset="images/the-union/03-s.jpg 1200w, images/the-union/03.jpg 2400w" sizes="(max-width:600px) 88vw, 735px" alt="General plan" width="5456" height="3858" loading="lazy" draggable="false"></a><figcaption>General plan</figcaption></figure>
+      <figure style="--r:1.778"><a class="ph" href="images/the-union/04.jpg" data-cap="Back view"><img src="images/the-union/04-s.jpg" srcset="images/the-union/04-s.jpg 1191w, images/the-union/04.jpg 1191w" sizes="(max-width:600px) 88vw, 924px" alt="Back view" width="1191" height="670" loading="lazy" draggable="false"></a><figcaption>Back view</figcaption></figure>
+      <figure style="--r:1.509"><a class="ph" href="images/the-union/05.jpg" data-cap="Ground floor plan"><img src="images/the-union/05-s.jpg" srcset="images/the-union/05-s.jpg 1200w, images/the-union/05.jpg 2400w" sizes="(max-width:600px) 88vw, 785px" alt="Ground floor plan" width="5456" height="3615" loading="lazy" draggable="false"></a><figcaption>Ground floor plan</figcaption></figure>
+      <figure style="--r:1.776"><a class="ph" href="images/the-union/06.jpg" data-cap="Interior view"><img src="images/the-union/06-s.jpg" srcset="images/the-union/06-s.jpg 1190w, images/the-union/06.jpg 1190w" sizes="(max-width:600px) 88vw, 924px" alt="Interior view" width="1190" height="670" loading="lazy" draggable="false"></a><figcaption>Interior view</figcaption></figure>
+      <figure style="--r:1.524"><a class="ph" href="images/the-union/07.jpg" data-cap="First floor plan"><img src="images/the-union/07-s.jpg" srcset="images/the-union/07-s.jpg 1200w, images/the-union/07.jpg 2400w" sizes="(max-width:600px) 88vw, 792px" alt="First floor plan" width="5456" height="3580" loading="lazy" draggable="false"></a><figcaption>First floor plan</figcaption></figure>
+      <figure style="--r:1.776"><a class="ph" href="images/the-union/08.jpg" data-cap="First floor view"><img src="images/the-union/08-s.jpg" srcset="images/the-union/08-s.jpg 1190w, images/the-union/08.jpg 1190w" sizes="(max-width:600px) 88vw, 924px" alt="First floor view" width="1190" height="670" loading="lazy" draggable="false"></a><figcaption>First floor view</figcaption></figure>
+      <figure style="--r:3.137"><a class="ph" href="images/the-union/09.jpg" data-cap="Section A-A"><img src="images/the-union/09-s.jpg" srcset="images/the-union/09-s.jpg 1200w, images/the-union/09.jpg 2400w" sizes="(max-width:600px) 88vw, 1200px" alt="Section A-A" width="5456" height="1739" loading="lazy" draggable="false"></a><figcaption>Section A-A</figcaption></figure>
+      <figure style="--r:3.722"><a class="ph" href="images/the-union/10.jpg" data-cap="Section B-B"><img src="images/the-union/10-s.jpg" srcset="images/the-union/10-s.jpg 1200w, images/the-union/10.jpg 2400w" sizes="(max-width:600px) 88vw, 1200px" alt="Section B-B" width="5456" height="1466" loading="lazy" draggable="false"></a><figcaption>Section B-B</figcaption></figure></div>
+  </article>
+</section>
+
+<footer class="wrap foot">
+  <p class="big serif" style="margin:0">Ilias Gkoumas</p>
+  <div class="row2"><span>Portfolio © 2026</span><a href="#">Back to top ↑</a></div>
+</footer>
+
+<div class="cur" id="cur" aria-hidden="true">View</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="bar"><span id="lbProj"></span><span><span id="lbNum"></span><span class="hint">Click image to zoom</span></span><button type="button" id="lbClose" aria-label="Close">Close ✕</button></div>
+  <div class="stage">
+    <button type="button" class="arr" id="lbPrev" aria-label="Previous image">‹</button>
+    <img id="lbImg" alt="">
+    <button type="button" class="arr" id="lbNext" aria-label="Next image">›</button>
+  </div>
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<script>
+{
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* top bar turns solid after the cover */
+  const top = document.getElementById('top'), hero = document.getElementById('hero');
+  const solid = () => top.classList.toggle('solid', scrollY > hero.offsetHeight - 80);
+  addEventListener('scroll', solid, { passive: true }); solid();
+
+  /* cover slideshow */
+  const slides = [...hero.querySelectorAll('.slide')];
+  const dots = [...document.querySelectorAll('#dots button')];
+  const hName = document.getElementById('hName'), hMeta = document.getElementById('hMeta'), count = document.getElementById('count');
+  let cur = 0, timer = null;
+  const go = n => {
+    cur = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+    dots.forEach((d, k) => { d.classList.remove('on', 'done'); if (k < cur) d.classList.add('done'); });
+    void dots[cur].offsetWidth; dots[cur].classList.add('on');
+    const s = slides[cur];
+    hName.classList.add('out');
+    setTimeout(() => { hName.textContent = s.dataset.name; hName.href = s.dataset.href; hMeta.textContent = s.dataset.meta; hName.classList.remove('out'); }, 350);
+    count.textContent = (cur + 1) + ' / ' + slides.length;
+    clearTimeout(timer);
+    if (!still) timer = setTimeout(() => go(cur + 1), 6000);
+  };
+  dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+  slides.slice(1).forEach(s => { const i = s.querySelector('img'); i.loading = 'eager'; });
+  if (!still) timer = setTimeout(() => go(1), 6000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (!still) { clearTimeout(timer); timer = setTimeout(() => go(cur + 1), 6000); } });
+
+  /* project list: floating preview */
+  const peek = document.getElementById('peek');
+  if (fine) {
+    document.querySelectorAll('.row').forEach(r => {
+      r.addEventListener('pointerenter', () => { peek.src = r.dataset.img; peek.classList.add('on'); });
+      r.addEventListener('pointerleave', () => peek.classList.remove('on'));
+      r.addEventListener('pointermove', e => { peek.style.left = Math.min(e.clientX + 220, innerWidth - 230) + 'px'; peek.style.top = e.clientY + 'px'; });
+    });
+  }
+
+  /* filmstrips: buttons, drag with the mouse */
+  document.querySelectorAll('.sh').forEach(h => {
+    const strip = h.nextElementSibling;
+    const [prev, next] = h.querySelectorAll('.ctl button');
+    const step = () => Math.max(260, strip.clientWidth * .7);
+    prev.addEventListener('click', () => strip.scrollBy({ left: -step(), behavior: still ? 'auto' : 'smooth' }));
+    next.addEventListener('click', () => strip.scrollBy({ left: step(), behavior: still ? 'auto' : 'smooth' }));
+  });
+  let moved = false;
+  document.querySelectorAll('.strip').forEach(strip => {
+    let x0 = null, s0 = 0;
+    strip.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; x0 = e.clientX; s0 = strip.scrollLeft; moved = false; });
+    addEventListener('pointermove', e => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      if (Math.abs(dx) > 5) { moved = true; strip.classList.add('drag'); }
+      if (moved) strip.scrollLeft = s0 - dx;
+    });
+    addEventListener('pointerup', () => { if (x0 === null) return; x0 = null; setTimeout(() => strip.classList.remove('drag'), 0); });
+    strip.addEventListener('dragstart', e => e.preventDefault());
+  });
+
+  /* custom cursor */
+  const cc = document.getElementById('cur');
+  if (fine && !still) {
+    addEventListener('pointermove', e => { cc.style.left = e.clientX + 'px'; cc.style.top = e.clientY + 'px'; });
+    document.addEventListener('pointerover', e => {
+      const ph = e.target.closest('a.ph'), st = e.target.closest('.strip');
+      if (ph) { cc.textContent = st ? 'View' : 'Open'; cc.classList.add('on'); cc.classList.toggle('drag', false); }
+      else if (st) { cc.textContent = 'Drag'; cc.classList.add('on', 'drag'); }
+      else cc.classList.remove('on', 'drag');
+    });
+  }
+
+  /* covers drift gently as you scroll */
+  const covs = [...document.querySelectorAll('.cov')];
+  if (!still) {
+    let ticking = false;
+    const drift = () => {
+      ticking = false;
+      covs.forEach(c => {
+        const r = c.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+        c.querySelector('img').style.setProperty('--py', (p * -60).toFixed(1) + 'px');
+      });
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
+    drift();
+  }
+
+  /* full-screen viewer with zoom */
+  const lb = document.getElementById('lb'), img = document.getElementById('lbImg');
+  const cap = document.getElementById('lbCap'), num = document.getElementById('lbNum'), proj = document.getElementById('lbProj');
+  let links = [], i = 0, opener = null, base = null;
+  const unzoom = () => { lb.classList.remove('z'); base = null; };
+  const show = n => {
+    unzoom();
+    i = (n + links.length) % links.length;
+    const a = links[i], art = a.closest('[data-title]');
+    img.src = a.href; img.alt = a.dataset.cap || '';
+    cap.textContent = a.dataset.cap || '';
+    proj.textContent = art ? art.dataset.title : '';
+    num.textContent = (i + 1) + ' / ' + links.length;
+  };
+  const open = a => {
+    links = [...document.querySelectorAll('a.ph')];
+    opener = a; show(links.indexOf(a));
+    lb.hidden = false; document.body.style.overflow = 'hidden'; cc.classList.remove('on');
+    document.getElementById('lbClose').focus();
+  };
+  const close = () => { unzoom(); lb.hidden = true; document.body.style.overflow = ''; img.removeAttribute('src'); if (opener) opener.focus(); };
+  const aim = e => {
+    if (!base) return;
+    const x = Math.max(0, Math.min(1, (e.clientX - base.left) / base.width));
+    const y = Math.max(0, Math.min(1, (e.clientY - base.top) / base.height));
+    img.style.transformOrigin = (x * 100) + '% ' + (y * 100) + '%';
+  };
+  document.querySelectorAll('a.ph').forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (moved) { moved = false; return; } open(a); }));
+  img.addEventListener('click', e => { if (lb.classList.contains('z')) { unzoom(); return; } base = img.getBoundingClientRect(); aim(e); lb.classList.add('z'); });
+  img.addEventListener('pointermove', aim);
+  addEventListener('resize', unzoom);
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', () => show(i - 1));
+  document.getElementById('lbNext').addEventListener('click', () => show(i + 1));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+  document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') { if (lb.classList.contains('z')) unzoom(); else close(); }
+    else if (e.key === 'ArrowLeft') show(i - 1);
+    else if (e.key === 'ArrowRight') show(i + 1);
+  });
+  let t0 = null;
+  lb.addEventListener('touchstart', e => { t0 = lb.classList.contains('z') ? null : e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (t0 === null) return;
+    const dx = e.changedTouches[0].clientX - t0; t0 = null;
+    if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+  });
+}
+</script>
+</body>
+</html>
